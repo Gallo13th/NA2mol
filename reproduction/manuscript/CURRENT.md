@@ -698,3 +698,11 @@ whole text between rounds.
   20 uM 0.007, 30 uM 0.006, 40 uM 0.017.
 - The Fig. 5h legend no longer says "on a logarithmic scale"; the dotted line is described as the untreated control.
 - `scripts/make_kras_qpcr_bar.py` rewritten for the linear normalised form; Fig. 5 reassembled at 183 x 243 mm.
+
+## 2026-11-29 — Methods: unified compound-concentration range removed
+
+- Deleted "The final compound concentration varied from 0.0 to 20 uM" from the Competition assays paragraph. The two
+  assays used different dilution ranges, so a single shared range was wrong and listing each one separately would
+  clutter the Methods. The paragraph now states the components, the two excitation/emission pairs and the fitting.
+- In the same sentence, the half-maximal quantity is now named correctly: IC50 for Al-1 (Clivia competition) and DC50
+  for candidate 01 (ThT displacement), both from a four-parameter logistic fit in GraphPad Prism 9.
