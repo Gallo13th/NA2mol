@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KRAS DNA qPCR bar panel (panel h, Figure 4): log-scaled bars, all concentrations visible."""
+"""KRAS qRT-PCR bar panel (panel h, Figure 5): linear axis, normalised to the Mock mean."""
 import os
 import numpy as np
 import matplotlib
@@ -18,33 +18,33 @@ DATA = {
          0.0172770414581292, 0.0113985964393764],
 }
 conc = sorted(DATA)
-mean = np.array([100 * np.mean(DATA[c]) for c in conc])
-sd = np.array([100 * np.std(DATA[c], ddof=1) for c in conc])
+FLOOR = 0.0
+mean = np.array([np.mean(DATA[c]) for c in conc])        # fraction of the Mock mean
+sd = np.array([np.std(DATA[c], ddof=1) for c in conc])
+mock = mean[0]
+mean = mean / mock
+sd = sd / mock
 TEAL = '#14615c'
 fig, ax = plt.subplots(figsize=(2.3, 2.15))
 x = np.arange(len(conc))
-# bars run from the 0.25 % floor up to the mean: with a logarithmic axis the height must be
-# (mean - 0.25), otherwise the bottom offset shifts the bar top above the mean
-FLOOR = 0.25
-ax.bar(x, np.clip(mean - FLOOR, 1e-3, None), width=0.64, color='#bcd3d1',
-       edgecolor=TEAL, lw=0.8, zorder=2, bottom=FLOOR)
+ax.bar(x, mean, width=0.64, color='#bcd3d1', edgecolor=TEAL, lw=0.8, zorder=2)
 ax.errorbar(x, mean, yerr=sd, fmt='none', ecolor='#333333', elinewidth=0.9, capsize=2.0, zorder=4)
+rng = np.random.RandomState(0)
 for i, c in enumerate(conc):
-    pts = 100 * np.array(DATA[c])
-    jit = np.random.RandomState(c).uniform(-0.12, 0.12, len(pts))
-    ax.scatter(i + jit, pts, s=6, facecolor='white', edgecolor=TEAL, lw=0.5, zorder=5)
-ax.axhline(100, color='#888888', ls=':', lw=0.8, zorder=1)
-ax.text(len(conc) - 0.45, 108, 'control', fontsize=5.8, color='#666666', ha='right')
-ax.set_yscale('log')
-ax.set_ylim(0.25, 260)
+    pts = np.array(DATA[c]) / mock
+    ax.scatter(i + rng.uniform(-0.12, 0.12, len(pts)), pts, s=6, facecolor='white',
+               edgecolor=TEAL, lw=0.5, zorder=5)
+ax.axhline(1.0, color='#888888', ls=':', lw=0.8, zorder=1)
+ax.text(len(conc) - 0.4, 1.03, 'control', fontsize=5.8, color='#666666', ha='right')
+ax.set_ylim(0, 1.75)
 ax.set_xticks(x)
-ax.set_xticklabels([str(c) for c in conc], fontsize=6.2)
+ax.set_xticklabels(['Mock'] + [f'{c}' for c in conc[1:]], fontsize=6.0, rotation=45, ha='right')
 ax.set_xlabel('Concentration (µM)', fontsize=6.8)
-ax.set_ylabel('KRAS transcript level (% of control)', fontsize=6.8)
+ax.set_ylabel('KRAS transcript level\n(fraction of Mock)', fontsize=6.8)
 ax.tick_params(axis='y', labelsize=6)
 ax.spines[['top', 'right']].set_visible(False)
 fig.tight_layout(pad=0.25)
 out = 'docs/clivia_8hze/figures'
 fig.savefig(f'{out}/kras_qpcr_panel_h.pdf')
 fig.savefig(f'{out}/kras_qpcr_panel_h.png', dpi=400)
-print('panel h (log bars) written')
+print('panel h (linear, normalised) written; values:', np.round(mean, 3))

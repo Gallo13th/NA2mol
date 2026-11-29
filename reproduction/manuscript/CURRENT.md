@@ -689,3 +689,12 @@ whole text between rounds.
 - The `\email{}` entries of the two regular authors (Wenjin Wan, Yuxuan Mo) were removed, so the title page lists
   only the three corresponding addresses (subingats@gmail.com, li@ioz.ac.cn, zhilu@tsinghua.edu.cn). Their
   addresses stay in the submission system and in the Editorial Policy Checklist ORCID item if needed.
+
+## 2026-11-29 — KRAS qRT-PCR panel: linear, normalised
+
+- Panel h of Fig. 5 was drawn on a logarithmic axis, which made the small bars at 5-40 uM hard to read. It now uses a
+  linear axis normalised to the untreated control (Mock = 1.0), with mean +/- SD bars and the individual replicate
+  points, matching the validation plot supplied by the experimental side. Values: Mock 1.00, 5 uM 0.078, 10 uM 0.026,
+  20 uM 0.007, 30 uM 0.006, 40 uM 0.017.
+- The Fig. 5h legend no longer says "on a logarithmic scale"; the dotted line is described as the untreated control.
+- `scripts/make_kras_qpcr_bar.py` rewritten for the linear normalised form; Fig. 5 reassembled at 183 x 243 mm.
