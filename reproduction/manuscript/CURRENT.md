@@ -731,7 +731,7 @@ All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pd
 
 ## 2026-11-29 — Overleaf project package
 
-- `deliverables/NA2smol_overleaf_2026-11-29.zip` (10.8 MB, 47 files): the three masters
+- `deliverables/NA2smol_overleaf_2026-11-29.zip` (4.6 MB, 33 files, sources only — no aux/log/pdf): the three masters
   (`sn-article-revised.tex`, `extended_data.tex`, `supplementary.tex`), every included `si_*.tex` / table file,
   `sn-jnl.cls`, `bst/sn-mathphys-num.bst`, `sn-bibliography.bib`, the six figure PDFs that the masters reference
   (figure1-3, figure5_clivia, figure5_kras, si_fig_mapping_control), and an updated README with the Overleaf
