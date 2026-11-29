@@ -706,3 +706,25 @@ whole text between rounds.
   clutter the Methods. The paragraph now states the components, the two excitation/emission pairs and the fitting.
 - In the same sentence, the half-maximal quantity is now named correctly: IC50 for Al-1 (Clivia competition) and DC50
   for candidate 01 (ThT displacement), both from a four-parameter logistic fit in GraphPad Prism 9.
+
+## 2026-11-29 — Second look at the Overleaf export (_1_2em.zip)
+
+The archive is byte-identical to the copy inspected on 2026-11-27 (md5 cf740286b6f5c503d6459c429926c8cd, mtime
+15:29). A full diff against the workspace shows only seven differences, and in every case the workspace is the
+newer file:
+
+1. `\author` lines: the export still carries the two contributing-author e-mails that were removed on 27 Nov.
+2. Fig. 1 caption: the export has an earlier, longer caption ("Overview of the NA2smol workflow, training strategy,
+   and candidate prioritisation" with Data preparation / Unified physicochemical representation / Auxiliary
+   alignment objectives / De novo generation and screening); the workspace caption is the polished, shorter one.
+3. Results structure: the export keeps the pre-polish headings ("Overview of the NA2smol framework", "Results of RNA
+   and protein molecule generation", "Ablation studies on NA2smol") and the pre-polish prose; the workspace carries
+   the restructured, polished Results.
+4. Fig. 5h caption: the export still says "on a logarithmic scale".
+5. Competition-assays paragraph: the export still contains the unified "0.0 to 20 uM" range and calls both
+   half-maximal quantities DC50.
+6. Acknowledgements: placeholder, without the funding text.
+7. `sn-bibliography.bib`: the export has one extra, unused entry (`mysinger2012directory`).
+
+All SI/ED tex files, the class, the bst and every figure except `figure5_kras.pdf` (the qPCR panel regenerated on
+29 Nov) are identical. No newer text was therefore merged; the differences are listed for the authors to choose.
